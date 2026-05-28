@@ -1,0 +1,183 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasil Ujian TKA MTsN 1 Bandar Lampung</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Inter) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #03050a;
+        }
+        /* Gradient background matching the screenshot exactly */
+        .bg-portal {
+            background: radial-gradient(circle at center, #090e1a 0%, #03050a 100%);
+        }
+    </style>
+</head>
+<body class="bg-portal min-h-screen flex items-center justify-center p-6 text-slate-100 select-none">
+
+    <div class="w-full max-w-[390px] mx-auto">
+        
+        <!-- ================= CARD LOGIN ================= -->
+        <div id="loginCard" class="bg-[#060811]/95 border border-[#111728]/80 rounded-[32px] p-8 shadow-2xl relative">
+            
+            <!-- Lock Icon (Top Right) -->
+            <div class="absolute top-8 right-8 text-[#546080]">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"></path>
+                </svg>
+            </div>
+
+            <!-- Title & Subtitle -->
+            <div class="text-center mb-8 pr-6 pl-6">
+                <h1 class="text-[22px] font-bold text-[#1d2a57] tracking-normal leading-tight mb-2">
+                    Hasil Ujian TKA<br>MTsN 1 Bandar Lampung
+                </h1>
+                <p class="text-[11px] text-[#424c67] font-normal tracking-wide leading-relaxed">
+                    Portal Pengumuman Hasil Tes Kompetensi Akademik
+                </p>
+            </div>
+
+            <!-- Error Message (Hidden by default, shown on wrong credentials) -->
+            <div id="errorMessage" class="hidden bg-[#180a10]/80 border border-[#40121a]/80 text-[#d13b4f] text-[13px] rounded-xl p-4 mb-6 text-center font-normal">
+                Data siswa tidak ditemukan atau Password salah
+            </div>
+
+            <!-- Login Form -->
+            <form onsubmit="handleLogin(event)" class="space-y-6">
+                <!-- Username -->
+                <div>
+                    <label class="block text-[11px] font-bold text-[#454f6c] tracking-wider uppercase mb-2">USERNAME</label>
+                    <input 
+                        type="text" 
+                        id="username" 
+                        placeholder="Contoh: Nama Lengkap Siswa" 
+                        autocomplete="off"
+                        class="w-full bg-[#0a0e1b] border border-[#182136] rounded-2xl px-5 py-4 text-sm text-slate-100 placeholder-[#313a52] focus:outline-none focus:border-[#2221c9]/60 focus:ring-1 focus:ring-[#2221c9]/40 transition-all font-medium"
+                        required
+                    >
+                </div>
+
+                <!-- Password -->
+                <div>
+                    <label class="block text-[11px] font-bold text-[#454f6c] tracking-wider uppercase mb-2">PASSWORD</label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        placeholder="Masukkan password Anda" 
+                        class="w-full bg-[#0a0e1b] border border-[#182136] rounded-2xl px-5 py-4 text-sm text-slate-100 placeholder-[#313a52] focus:outline-none focus:border-[#2221c9]/60 focus:ring-1 focus:ring-[#2221c9]/40 transition-all font-medium"
+                        required
+                    >
+                </div>
+
+                <!-- Submit Button -->
+                <button 
+                    type="submit" 
+                    class="w-full bg-[#2221c9] hover:bg-[#2e2dd8] text-white font-semibold py-4 rounded-2xl transition-all shadow-lg text-sm tracking-wide"
+                >
+                    Cek Hasil Ujian
+                </button>
+            </form>
+        </div>
+
+
+        <!-- ================= CARD RESULT ================= -->
+        <div id="resultCard" class="hidden bg-[#060811]/95 border border-[#111728]/80 rounded-[32px] p-8 shadow-2xl relative">
+            
+            <!-- Lock Icon (Top Right) -->
+            <div class="absolute top-8 right-8 text-[#546080]">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"></path>
+                </svg>
+            </div>
+
+            <!-- Student Profile Header -->
+            <div class="text-center mb-8 pr-6 pl-6">
+                <h2 class="text-[22px] font-bold text-slate-100 tracking-normal leading-tight mb-1 uppercase">
+                    AHMAD MASKUT ARAFA
+                </h2>
+                <p class="text-[12px] text-[#424c67] font-medium tracking-wide">
+                    NISN: 107898668
+                </p>
+            </div>
+
+            <!-- Subject Scores Box -->
+            <div class="space-y-6 mb-8">
+                
+                <!-- Score 1: Matematika -->
+                <div class="bg-[#0a0e1b]/60 border border-[#141b2c] rounded-[24px] p-6 text-center">
+                    <p class="text-[11px] font-bold text-[#454f6c] tracking-wider uppercase mb-2">MATEMATIKA</p>
+                    <p class="text-[44px] font-extrabold text-white tracking-tight mb-1">82.00</p>
+                    <p class="text-[28px] font-bold text-white leading-none">(Istimewa)</p>
+                </div>
+
+                <!-- Score 2: Bahasa Indonesia -->
+                <div class="bg-[#0a0e1b]/60 border border-[#141b2c] rounded-[24px] p-6 text-center">
+                    <p class="text-[11px] font-bold text-[#454f6c] tracking-wider uppercase mb-2">BAHASA INDONESIA</p>
+                    <p class="text-[44px] font-extrabold text-white tracking-tight mb-1">96.00</p>
+                    <p class="text-[28px] font-bold text-white leading-none">(Istimewa)</p>
+                </div>
+
+            </div>
+
+            <!-- Back Button -->
+            <button 
+                onclick="goBack()" 
+                class="w-full bg-[#060811] hover:bg-[#0a0e1b] border border-[#141b2c] text-slate-200 font-semibold py-4 rounded-2xl transition-all flex items-center justify-center gap-2 text-sm"
+            >
+                <!-- Back Arrow Icon -->
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                </svg>
+                Kembali Pencarian
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Login & Navigation Logic -->
+    <script>
+        const correctUser = "AHMAD MASKUT ARAFA";
+        const correctPass = "mtsn1bl";
+
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const usernameInput = document.getElementById('username').value.trim();
+            const passwordInput = document.getElementById('password').value.trim();
+            const errorBox = document.getElementById('errorMessage');
+            const loginCard = document.getElementById('loginCard');
+            const resultCard = document.getElementById('resultCard');
+
+            // Cocokin username (case-insensitive biar ga ribet ngetik) & password
+            if (usernameInput.toUpperCase() === correctUser.toUpperCase() && passwordInput === correctPass) {
+                errorBox.classList.add('hidden');
+                loginCard.classList.add('hidden');
+                resultCard.classList.remove('hidden');
+            } else {
+                errorBox.classList.remove('hidden');
+            }
+        }
+
+        function goBack() {
+            // Reset input form
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('errorMessage').classList.add('hidden');
+
+            // Pindah card
+            document.getElementById('resultCard').classList.add('hidden');
+            document.getElementById('loginCard').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
+
+```
